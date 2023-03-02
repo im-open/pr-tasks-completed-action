@@ -10,7 +10,7 @@ inputs:
   pattern:
     description: Expression to identify tasks on within a multiline context 
     required: false
-    default: '^ *- +\\[(?<checked> +|[xX])\\](?<name>.+)$'
+    default: '^ *- +\[(?<checked> +|[xX])\](?<name>.+)$'
 
   body:
     description: If not passed, will default to current PR context's body

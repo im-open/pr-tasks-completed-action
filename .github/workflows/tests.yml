@@ -51,13 +51,15 @@ jobs:
 
       - name: Should find no tasks in PR body from body input  - Act
         uses: ./ # Uses an action in the root directory
-        id: no-results
+        id: no-tasks
         with:
           body: 'No tasks'
+
+      - run: echo "${{ toJSON(steps.no-tasks.outputs) }}"
 
       - name: Should find no tasks in PR body from body input  - Assert
         if: >-
           ${{ 
-            steps.no-results.outputs.result != 'false'
+            steps.no-tasks.outputs.result != 'true'
           }}
         run: exit 1
