@@ -1,0 +1,21 @@
+name: PR Task Completed Check 
+author: Brady Clifford
+description: Verify all tasks within a PR description have been completed 
+
+inputs:
+  # github-token:
+  #   required: false
+  #   description: Only needed if include-commits is enabled
+
+  pattern:
+    description: Expression to identify tasks on within a multiline context 
+    required: false
+    default: '^ *- +\\[(?<checked> +|[xX])\\](?<name>.+)$'
+
+  body:
+    description: If not passed, will default to current PR context's body
+    required: false
+
+runs:
+  using: 'node16'
+  main: 'dist/index.js'

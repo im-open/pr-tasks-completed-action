@@ -1,0 +1,64 @@
+name: 🧪 Tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/tests.yml'
+      - 'src/**'
+      - 'action.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  # https://docs.github.com/en/actions/using-jobs/using-concurrency#example-using-a-fallback-value
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup node env 📦
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16.x
+          cache: npm
+
+      - name: npm ci 🚀
+        run: npm ci --prefer-offline --no-audit --no-optional --ignore-scripts
+
+      - run: npm test
+
+  # Caution, tests bleed into each other
+  # Limits the amount of jobs we have to spin up
+  integrations-assert:
+    strategy:
+      fail-fast: false
+      matrix:
+        operating-system: [ubuntu-latest, windows-latest]
+    needs: [integrations-arrange]
+    runs-on: ${{ matrix.operating-system }}
+
+    steps:
+      - name: Checkout Action
+        uses: actions/checkout@v3
+
+      # Should find no tasks in PR body from body input 
+      # -----------
+
+      # - name: Should find no tasks in PR body from body input  - Act
+      #   uses: ./ # Uses an action in the root directory
+      #   id: no-results
+      #   with:
+      #     body: 'No tasks'
+
+      # - name: Should find no tasks in PR body from body input  - Assert
+      #   if: >-
+      #     ${{ 
+      #       steps.no-results.outputs.result != 'false'
+      #     }}
+      #   run: exit 1
