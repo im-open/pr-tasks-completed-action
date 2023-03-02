@@ -9,7 +9,7 @@ inputs:
     default: '^ *- +\[(?<checked> +|[xX])\](?<name>.+)$'
 
   body:
-    description: If not passed, will default to current PR context's body
+    description: If not passed, will default to current ithe PR context body
     required: false
 
 runs:
