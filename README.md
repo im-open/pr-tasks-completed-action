@@ -46,8 +46,17 @@ If a different pattern is desired, pass a `pattern` value.  Make sure to include
 ## Usage Examples
 
 ```yml
+name: 🛠️ PR Tasks Completed Check
+on:
+  pull_request:
+    types: [edited, opened, synchronize, reopened]
+    
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  jobname:
+  task-check:
     runs-on: ubuntu-latest
     steps:
       - name: Get work items from PR or Release
