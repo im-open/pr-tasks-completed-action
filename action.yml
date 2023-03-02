@@ -3,10 +3,6 @@ author: Brady Clifford
 description: Verify all tasks within a PR description have been completed 
 
 inputs:
-  # github-token:
-  #   required: false
-  #   description: Only needed if include-commits is enabled
-
   pattern:
     description: Expression to identify tasks on within a multiline context 
     required: false

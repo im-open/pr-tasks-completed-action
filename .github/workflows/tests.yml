@@ -55,11 +55,27 @@ jobs:
         with:
           body: 'No tasks'
 
-      - run: echo "${{ toJSON(steps.no-tasks.outputs) }}"
+      - name: Output results
+        run: echo "${{ toJSON(steps.no-tasks.outputs) }}"
 
       - name: Should find no tasks in PR body from body input  - Assert
         if: >-
           ${{ 
             steps.no-tasks.outputs.result != 'true'
+          }}
+        run: exit 1
+
+      #Should find atleast one completed task in current PR body
+      # -----------
+
+      - name: Should find atleast one completed task in current PR body - Act
+        uses: ./ # Uses an action in the root directory
+        id: tasks-exists
+
+      - name: Should find atleast one completed task in current PR body  - Assert
+        if: >-
+          ${{ 
+            steps.tasks-exists.outputs.result != 'true' ||
+            fromJSON(steps.tasks-exists.outputs.completed-count) < 1
           }}
         run: exit 1
