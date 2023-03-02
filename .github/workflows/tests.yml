@@ -40,7 +40,6 @@ jobs:
       fail-fast: false
       matrix:
         operating-system: [ubuntu-latest, windows-latest]
-    needs: [integrations-arrange]
     runs-on: ${{ matrix.operating-system }}
 
     steps:
@@ -50,15 +49,15 @@ jobs:
       # Should find no tasks in PR body from body input 
       # -----------
 
-      # - name: Should find no tasks in PR body from body input  - Act
-      #   uses: ./ # Uses an action in the root directory
-      #   id: no-results
-      #   with:
-      #     body: 'No tasks'
+      - name: Should find no tasks in PR body from body input  - Act
+        uses: ./ # Uses an action in the root directory
+        id: no-results
+        with:
+          body: 'No tasks'
 
-      # - name: Should find no tasks in PR body from body input  - Assert
-      #   if: >-
-      #     ${{ 
-      #       steps.no-results.outputs.result != 'false'
-      #     }}
-      #   run: exit 1
+      - name: Should find no tasks in PR body from body input  - Assert
+        if: >-
+          ${{ 
+            steps.no-results.outputs.result != 'false'
+          }}
+        run: exit 1
