@@ -22,12 +22,12 @@ export default function run() {
   core.setOutput('tasks', tasks);
 
   if (!tasks.length) {
-    core.info('No tasks within body');
+    core.info('No tasks found.');
     return;
   }
 
   if (!incomplete.length) {
-    core.info(`All [${completedCount}] tasks completed`);
+    core.info(`All [${completedCount}] tasks completed.`);
     return;
   }
 

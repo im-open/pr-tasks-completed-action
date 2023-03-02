@@ -1,4 +1,3 @@
-
 export interface Task {
   name: string;
   checked: boolean;
@@ -14,8 +13,8 @@ export default function get(pattern: RegExp, body?: string): Task[] {
 
   return [...body.matchAll(pattern)]
     .map(match => ({
-    checked: Boolean(match.groups?.checked.trim()),
-    name: match.groups?.name.trim()
-  }))
-  .filter((task): task is Task => Boolean(task.name));
+      checked: Boolean(match.groups?.checked.trim()),
+      name: match.groups?.name.trim()
+    }))
+    .filter((task): task is Task => Boolean(task.name));
 }

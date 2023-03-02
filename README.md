@@ -33,7 +33,6 @@ If a different pattern is desired, pass a `pattern` value.  Make sure to include
 | --------------------- | ----------- | ------------------- | ---------------------------------------------------------------------- |
 | `pattern`             | false       | See above           | Expression to identify tasks on within a multiline context             |
 | `body`                | false       | Current context     | If not passed, will default to the current PR context's body           |
-| `github-token`        | false       |                     | If context is not provided, the GitHub token for interacting with the repository and gather PR contexts |
 
 ## Outputs
 
@@ -42,7 +41,7 @@ If a different pattern is desired, pass a `pattern` value.  Make sure to include
 | `result`  | `true` if all tasks are completed or no tasks found. `false` for any incomplete tasks. |
 | `completed-count` | Number of completed tasks |
 | `incomplete-count` | Number of incomplete tasks |
-| `tasks` | Serlized object of tasks `{ checked: boolean, name: string }` |
+| `tasks` | Serlized array of tasks `[{ checked: boolean, name: string }]` |
 
 ## Usage Examples
 
