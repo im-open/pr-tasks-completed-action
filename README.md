@@ -1,4 +1,4 @@
-# PR Task Complete Checker Action
+# PR Task Complete Action
 
 Verify's all tasks are complete on a pull request's description body.
 
