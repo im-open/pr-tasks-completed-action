@@ -32,7 +32,7 @@ export default function run() {
   }
 
   core.setFailed(`[${incomplete.length}] tasks out of [${tasks.length}] are incomplete!`);
-  core.info(incomplete.map(task => `- ${task}`).join('\n'));
+  core.info(incomplete.map(task => `- ${task.name}`).join('\n'));
 }
 
 try {
