@@ -1,6 +1,7 @@
 name: 🧪 Tests
 on:
   pull_request:
+    types: [edited, opened, synchronize, reopened, closed]
     paths:
       - '.github/workflows/tests.yml'
       - 'src/**'
@@ -45,7 +46,7 @@ jobs:
       - name: Checkout Action
         uses: actions/checkout@v3
 
-      # Should find no tasks in PR body from body input 
+      # Should find no tasks in PR body from body input
       # -----------
 
       - name: Should find no tasks in PR body from body input  - Act
