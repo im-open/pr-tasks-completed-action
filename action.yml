@@ -1,10 +1,10 @@
-name: PR Task Completed Check 
+name: PR Task Completed Check
 author: Brady Clifford
-description: Verify all tasks within a PR description have been completed 
+description: Verify all tasks within a PR description have been completed
 
 inputs:
   pattern:
-    description: Expression to identify tasks on within a multiline context 
+    description: Expression to identify tasks on within a multiline context
     required: false
     default: '^ *- +\[(?<checked> +|[xX])\](?<name>.+)$'
 
@@ -13,5 +13,5 @@ inputs:
     required: false
 
 runs:
-  using: 'node16'
+  using: 'node20'
   main: 'dist/index.js'
