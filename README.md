@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get work items from PR or Release
-        uses: im-open/pr-tasks-completed-action@v1
+        uses: im-open/pr-tasks-completed-action@v2
 ```
 
 > See workflow automated test for more examples
