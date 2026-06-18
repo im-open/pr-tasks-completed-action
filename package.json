@@ -43,7 +43,7 @@
     "@babel/preset-typescript": "^7.23",
     "@tsconfig/recommended": "^1.0.3",
     "@types/jest": "^29.5.12",
-    "@typescript-eslint/eslint-plugin": "^6.21",
+    "@typescript-eslint/eslint-plugin": "^7.0",
     "@typescript-eslint/parser": "^6.21",
     "babel-jest": "^29.7",
     "babel-plugin-lodash": "^3.3.4",
